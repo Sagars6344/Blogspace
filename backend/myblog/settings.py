@@ -1,20 +1,21 @@
-
+```python
 import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Security Settings
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
+SECRET_KEY = os.environ.get(
+    'SECRET_KEY',
+    'django-insecure-dev-only-key-123456789'
+)
 
 DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
 ALLOWED_HOSTS = [
-    'airy-contentment-production-06c4.up.railway.app',
+    'blogspace-sdpr.onrender.com',
     'localhost',
     '127.0.0.1',
-    '.railway.app',
-    '.onrender.com',
 ]
 
 # Installed Applications
@@ -109,7 +110,7 @@ CORS_ALLOWED_ORIGINS = [
     'http://localhost:5173',
 ]
 
-# JWT Authentication / REST Framework
+# Django REST Framework / JWT
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework_simplejwt.authentication.JWTAuthentication',
@@ -136,6 +137,7 @@ FRONTEND_URL = os.environ.get(
     'http://localhost:5173'
 )
 
-# Railway / HTTPS Settings
+# Render / HTTPS Settings
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 USE_X_FORWARDED_HOST = True
+```
